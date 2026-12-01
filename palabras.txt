@@ -1,0 +1,12 @@
+# Una palabra o expresión por línea, en minúsculas.
+# El vigía te avisa de las convocatorias que contengan alguna.
+# Si dejas el archivo sin palabras, te avisa de todas.
+empresa
+pyme
+autónom
+comercio
+digitaliz
+industria
+empleo
+contratación
+inversión
