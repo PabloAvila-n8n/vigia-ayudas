@@ -156,7 +156,7 @@ def main():
                    f"[ficha en la BDNS]({FICHA.format(c['numeroConvocatoria'])})" for c in nuevas]
         crear_aviso(f"Ayudas nuevas · {hoy} · {n}", "\n".join(cuerpo))
 
-    guardar_vistas(vistas | {c["numeroConvocatoria"] for c in todas})
+    guardar_vistas(vistas | {c["numeroConvocatoria"] for c in encajan})
 
 
 if __name__ == "__main__":
