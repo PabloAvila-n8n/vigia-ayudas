@@ -2,19 +2,27 @@
 
 Plantilla del curso **Claude a fondo** de Pablo G. Suárez.
 
-Cada mañana, de lunes a viernes, este programa revisa la Base de Datos Nacional de Subvenciones, se queda con las convocatorias nuevas de Castilla y León que contienen alguna de tus palabras y te abre un aviso en la pestaña **Issues**. GitHub te lo manda por correo.
+Un sistema en tres piezas que trabaja solo:
 
-No usa contraseñas y no gasta tokens: es código normal que corre en los servidores de GitHub.
+1. **Claude lo monta.** Le cuentas a qué se dedica tu empresa y él escribe las palabras que hay que vigilar y tu perfil, y lo sube aquí.
+2. **GitHub lo ejecuta.** Cada mañana, de lunes a viernes, el programa revisa la Base de Datos Nacional de Subvenciones y deja lo que encuentra en `resultado.md`. Sin contraseñas y sin gastar tokens.
+3. **Claude lo analiza.** Lee el resultado y te dice qué ayudas encajan con tu empresa, por qué y qué plazo tienen.
 
 ## Ponlo en marcha
-1. Arriba a la derecha, **Use this template › Create a new repository**.
-2. Ponle nombre, elige **Private** y pulsa **Create repository**.
-3. En tu copia: pestaña **Actions › Vigía de ayudas › Run workflow**.
-4. En un minuto tendrás tu primer aviso en **Issues** y en tu correo.
+1. Arriba a la derecha, **Use this template › Create a new repository**. Nombre: `mi-vigia`. Elige **Private**. **Create repository**.
+2. En Claude, en un chat nuevo:
 
-## Adáptalo a tu empresa
-- **Tus palabras:** edita `palabras.txt` (el lápiz), una por línea, y pulsa **Commit changes**. Se vuelve a ejecutar solo.
-- **Cambios en el programa:** pídeselos a Claude pegándole `vigia.py`, y sustituye el archivo por el que te dé.
-- **Pararlo:** **Actions › Vigía de ayudas › «…» › Disable workflow**.
-# vigia-ayudas
-Plantilla del curso Claude a fondo: vigía de ayudas de Castilla y León que corre solo con GitHub Actions
+   > Monta mi vigía de ayudas. Mi repositorio de GitHub es TU-USUARIO/mi-vigia. Mi empresa: [a qué os dedicáis, dónde estáis, cuántos sois y qué os gustaría financiar].
+
+3. Claude lo adapta, GitHub lo ejecuta y Claude te cuenta qué ha encontrado.
+
+## Qué hay aquí
+| Archivo | Qué es |
+|---|---|
+| `perfil.md` | Tu empresa, contada por Claude |
+| `palabras.txt` | Las palabras que vigila |
+| `vigia.py` | El programa |
+| `resultado.md` | Lo que encontró la última vez |
+| `CLAUDE.md` | Las instrucciones que sigue Claude en este repositorio |
+
+Para verlo trabajar: pestaña **Actions**. Para lanzarlo a mano: **Actions › Vigía de ayudas › Run workflow**. Para pararlo: **Actions › Vigía de ayudas › «…» › Disable workflow**.

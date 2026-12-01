@@ -31,10 +31,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python vigia.py
 
-      - name: Guardar las ya vistas
+      - name: Guardar el resultado para Claude
         run: |
           git config user.name "vigia-ayudas"
           git config user.email "vigia-ayudas@users.noreply.github.com"
-          git add vistas.json
-          git diff --cached --quiet || git commit -m "Vigía: convocatorias vistas"
+          git add vistas.json resultado.md
+          git diff --cached --quiet || git commit -m "Vigía: resultado del día"
+          git pull --rebase -q origin main || true
           git push
